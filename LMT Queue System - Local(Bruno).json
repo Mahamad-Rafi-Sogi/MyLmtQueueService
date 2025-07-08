@@ -1,0 +1,278 @@
+{
+  "name": "LMT Queue System - Local",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "PrinterService / PosQSystem",
+      "filename": "PrinterService - PosQSystem",
+      "seq": 1,
+      "root": {
+        "meta": {
+          "name": "PrinterService / PosQSystem",
+          "seq": 1
+        }
+      },
+      "items": [
+        {
+          "type": "http",
+          "name": "Enqueue Print Job",
+          "filename": "Enqueue Print Job.bru",
+          "seq": 1,
+          "request": {
+            "url": "localhost:8080/api/v1/enqueue",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"lniata\": \"ABC111\",\n  \"data\": \"D3\"\n}",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "PrinterGateWaySystem",
+      "filename": "PrinterGateWaySystem",
+      "seq": 2,
+      "root": {
+        "meta": {
+          "name": "PrinterGateWaySystem",
+          "seq": 2
+        }
+      },
+      "items": [
+        {
+          "type": "http",
+          "name": "Dequeue a Job",
+          "filename": "Dequeue a Job.bru",
+          "seq": 3,
+          "request": {
+            "url": "localhost:8080/api/v1/dequeue/ABC111",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "Retrieve Job from Queue",
+          "filename": "Retrieve Job from Queue.bru",
+          "seq": 1,
+          "request": {
+            "url": "localhost:8080/api/v1/retrieve/ABC111",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "Status Change",
+          "filename": "Status Change.bru",
+          "seq": 2,
+          "request": {
+            "url": "http://localhost:8080/api/v1/state-change",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\r\n    \"lniata\":\"ABC111\",\r\n    \"state\":\"STOPPED\"\r\n}",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "Generated from cURL: curl -X POST \"http://localhost:8080/api/state-change\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\"lniata\":123456,\"state\":\"HELD\"}'",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "ProvisioningSystem",
+      "filename": "ProvisioningSystem",
+      "seq": 3,
+      "root": {
+        "meta": {
+          "name": "ProvisioningSystem",
+          "seq": 3
+        }
+      },
+      "items": [
+        {
+          "type": "http",
+          "name": "Create lniata",
+          "filename": "Create lniata.bru",
+          "seq": 1,
+          "request": {
+            "url": "localhost:8080/api/v1/provision",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\r\n    \"lniata\":\"ABC111\"\r\n}",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "Generated from cURL: curl --location 'localhost:8080/api/v1/provision' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"lniata\":\"ABC111\"\r\n}'",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "Delete lniata",
+          "filename": "Delete lniata.bru",
+          "seq": 3,
+          "request": {
+            "url": "localhost:8080/api/v1/provision/ABC222",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "Generated from cURL: curl --location --request DELETE 'localhost:8080/api/v1/provision/ABC222'",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "Update lniata",
+          "filename": "Update lniata.bru",
+          "seq": 2,
+          "request": {
+            "url": "localhost:8080/api/v1/provision/ABC111",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\r\n    \"lniata\":\"ABC111\"\r\n}",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "Generated from cURL: curl --location --request PUT 'localhost:8080/api/v1/provision/ABC111' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"lniata\":\"ABC111\"\r\n}'",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [],
+  "root": {
+    "request": {
+      "auth": {
+        "mode": "none"
+      }
+    },
+    "meta": {
+      "name": "LMT Queue System - Local"
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "LMT Queue System - Local",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

@@ -155,6 +155,58 @@ mvn test
 - **Description:** Deletes the specified lniata.
 
 ---
+## H2 Database
+
+The H2 database is an open-source, lightweight, in-memory (or file-based) relational database written in Java. It is commonly used for development, testing, and prototyping with Spring Boot applications due to its easy setup and zero external dependencies.
+
+**Key points about H2:**
+- Can run in-memory (data lost on restart) or persist data to disk.
+- Supports standard SQL and JDBC.
+- Integrates seamlessly with Spring Boot; auto-configures with minimal setup.
+- Web console available at `/h2-console` (enable in `application.properties`).
+
+**Example Spring Boot configuration in `application.properties`:**
+```
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.h2.console.enabled=true
+```
+
+**Accessing the H2 Console:**
+- Start your app and visit: [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+- Use the JDBC URL from your config (e.g., `jdbc:h2:mem:testdb`).
+
+**Use cases:**
+- Fast prototyping
+- Unit/integration testing
+- Demo environments
+
+For production, use a more robust database (e.g., PostgreSQL, MySQL).
+
+---
+
+## API Documentation (Swagger UI)
+
+- Swagger UI is available for interactive API exploration and documentation.
+- After starting the application, open your browser and navigate to:
+
+    - [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+    - or [http://localhost:8080/swagger-ui/](http://localhost:8080/swagger-ui/)
+
+- The OpenAPI specification (JSON) is available at:
+    - [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+
+> **Note:** If Swagger UI is not enabled, add the following dependency to your `pom.xml`:
+> ```xml
+> <dependency>
+>   <groupId>org.springdoc</groupId>
+>   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+>   <version>2.5.0</version>
+> </dependency>
+
+---
 
 ## Postman Collection
 
